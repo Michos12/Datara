@@ -1,4 +1,4 @@
-# Customer Insights
+# Datara
 
 Customer analytics for small and medium-sized businesses. Upload your customers and orders, and
 get documented metrics you can act on: revenue trends, retention, churn, cohorts, RFM segments,
@@ -42,13 +42,13 @@ flowchart LR
     WK -- claims jobs, writes snapshots --> DB
 ```
 
-| Component        | Path                 | Stack                                                 |
-| ---------------- | -------------------- | ----------------------------------------------------- |
+| Component        | Path                   | Stack                                                 |
+| ---------------- | ---------------------- | ----------------------------------------------------- |
 | Web app          | `apps/web`           | React 19, TypeScript, Tailwind CSS 4, ECharts 6, Vite |
 | API + Node jobs  | `apps/api`           | Node.js 24, Express 5, TypeScript, Prisma 7           |
 | Analytics        | `services/analytics` | Python 3.13, FastAPI (internal only), Pandas, NumPy   |
 | Shared contracts | `packages/contracts` | Zod schemas used by both the API and the web app      |
-| Database         | PostgreSQL 17        | Tenant data, analytics snapshots and the job queue    |
+| Database         | PostgreSQL 17          | Tenant data, analytics snapshots and the job queue    |
 
 ### Key design decisions
 
@@ -155,13 +155,13 @@ The API and the Prisma CLI read the root `.env`.
 
 ## Tests and checks
 
-| What                         | Command                                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| What                         | Command                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
 | Lint                         | `npm run lint`                                                                           |
 | Format check                 | `npm run format:check`                                                                   |
 | Type check                   | `npm run typecheck`                                                                      |
 | Unit tests (TypeScript)      | `npm test`                                                                               |
-| API integration tests        | `npm run test:integration -w @ci/api` (needs Postgres: `docker compose up -d db`)        |
+| API integration tests        | `npm run test:integration -w @ci/api` (needs Postgres: `docker compose up -d db`)      |
 | Build                        | `npm run build`                                                                          |
 | Analytics lint, types, tests | `cd services/analytics && uv run ruff check . && uv run mypy && uv run python -m pytest` |
 
@@ -186,8 +186,8 @@ orders:
 
 | Measure                        | p95               |
 | ------------------------------ | ----------------- |
-| Customer and order requests    | 132–136 ms        |
-| Dashboard                      | 29–32 ms          |
+| Customer and order requests    | 132–136 ms       |
+| Dashboard                      | 29–32 ms         |
 | Full organization export (ZIP) | 37 s, flat memory |
 
 Details, the security review and the accessibility checks are in the
@@ -217,14 +217,14 @@ docs/                  Requirements, architecture, data model, API, methodology,
 
 ## Documentation
 
-| Document                                                        | What it covers                                    |
-| --------------------------------------------------------------- | ------------------------------------------------- |
+| Document                                                       | What it covers                                    |
+| -------------------------------------------------------------- | ------------------------------------------------- |
 | [Requirements](docs/01-srs.md)                                  | Scope, users, functional and quality requirements |
 | [Architecture](docs/02-architecture.md)                         | Components, tenancy, analytics execution, flows   |
 | [Data model](docs/03-data-model.md)                             | Tables, row-level security, indexes               |
 | [API](docs/04-api-spec.md)                                      | Conventions, endpoints, errors, rate limits       |
 | [Analytics methodology](docs/05-analytics-methodology.md)       | Every metric's definition                         |
-| [Roadmap](docs/06-roadmap.md)                                   | Milestones M0–M9                                  |
+| [Roadmap](docs/06-roadmap.md)                                   | Milestones M0–M9                                 |
 | [Challenges and decisions](docs/07-challenges-and-decisions.md) | Risks, mitigations, deferred decisions            |
 | [Deployment](docs/08-deployment.md)                             | Render setup, configuration, operations           |
 | [Hardening report](docs/09-hardening-report.md)                 | Load, security and accessibility results          |
